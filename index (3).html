@@ -1,0 +1,538 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Sadashiv Babbar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg: #0A0D0D;
+    --panel: #121817;
+    --panel-alt: #161E1C;
+    --panel-border: #223230;
+    --silver: #C7CDCB;
+    --silver-dim: #7C8785;
+    --teal: #00D2BE;
+    --teal-dim: #049384;
+    --text: #EDEFEE;
+    --text-muted: #96A19E;
+    --text-faint: #576260;
+    --display: 'Space Grotesk', sans-serif;
+    --body: 'IBM Plex Sans', sans-serif;
+    --mono: 'IBM Plex Mono', monospace;
+    --chamfer: polygon(0 0, calc(100% - 14px) 0, 100% 14px, 100% 100%, 0 100%);
+    --chamfer-sm: polygon(0 0, calc(100% - 8px) 0, 100% 8px, 100% 100%, 0 100%);
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    background-color: var(--bg);
+    background-image:
+      repeating-linear-gradient(45deg, rgba(255,255,255,0.018) 0, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 6px),
+      repeating-linear-gradient(-45deg, rgba(255,255,255,0.018) 0, rgba(255,255,255,0.018) 1px, transparent 1px, transparent 6px);
+    color: var(--text);
+    font-family: var(--body);
+    line-height: 1.65;
+    overflow-x: hidden;
+  }
+
+  a { color: var(--teal); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  a:focus-visible, button:focus-visible { outline: 2px solid var(--teal); outline-offset: 3px; }
+
+  .wrap { max-width: 860px; margin: 0 auto; padding: 0 28px; }
+
+  /* ---------- LIVERY STRIPE ---------- */
+  .livery-stripe {
+    height: 6px;
+    background: repeating-linear-gradient(
+      -55deg,
+      var(--teal) 0px, var(--teal) 22px,
+      var(--silver) 22px, var(--silver) 28px,
+      var(--bg) 28px, var(--bg) 34px
+    );
+  }
+
+  nav {
+    position: sticky; top: 0; z-index: 50;
+    background: rgba(10, 13, 13, 0.92);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--panel-border);
+  }
+  nav .wrap { display: flex; justify-content: space-between; align-items: center; height: 56px; }
+  .nav-left { display: flex; align-items: center; gap: 10px; }
+  .nav-badge {
+    width: 26px; height: 26px; border-radius: 50%;
+    border: 1.5px solid var(--teal);
+    display: flex; align-items: center; justify-content: center;
+    font-family: var(--mono); font-size: 10px; font-weight: 500;
+    color: var(--teal);
+  }
+  .nav-mark { font-family: var(--mono); font-size: 13px; color: var(--silver); letter-spacing: 0.04em; }
+  .nav-links { display: flex; gap: 22px; font-family: var(--mono); font-size: 12.5px; }
+  .nav-links a { color: var(--text-muted); }
+  .nav-links a:hover { color: var(--teal); text-decoration: none; }
+
+  .hero { padding: 60px 0 40px; position: relative; }
+  .speed-lines {
+    position: absolute; top: 0; right: 0; width: 45%; height: 260px;
+    background: repeating-linear-gradient(
+      -55deg,
+      transparent 0px, transparent 18px,
+      rgba(0, 210, 190, 0.05) 18px, rgba(0, 210, 190, 0.05) 20px
+    );
+    mask-image: linear-gradient(to left, black, transparent);
+    -webkit-mask-image: linear-gradient(to left, black, transparent);
+    pointer-events: none;
+  }
+  .eyebrow {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.12em;
+    color: var(--silver); text-transform: uppercase; margin-bottom: 14px;
+    display: flex; align-items: center; gap: 8px; position: relative; z-index: 1;
+  }
+  .eyebrow::before {
+    content: ''; width: 6px; height: 6px; background: var(--teal);
+    border-radius: 50%; box-shadow: 0 0 8px var(--teal);
+  }
+  h1 {
+    font-family: var(--display); font-weight: 700;
+    font-size: clamp(30px, 5.6vw, 48px);
+    line-height: 1.1; letter-spacing: -0.01em;
+    color: var(--text); max-width: 16ch; position: relative; z-index: 1;
+  }
+  h1 .accent { color: var(--teal); }
+  .hero-sub { margin-top: 16px; font-size: 16px; color: var(--text-muted); max-width: 54ch; position: relative; z-index: 1; }
+
+  .scope-panel {
+    margin-top: 32px; background: var(--panel);
+    border: 1px solid var(--panel-border);
+    clip-path: var(--chamfer);
+    overflow: hidden; box-shadow: 0 20px 40px -20px rgba(0,0,0,0.6);
+    position: relative;
+  }
+  .scope-panel::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: linear-gradient(90deg, var(--teal), var(--silver) 40%, transparent 70%);
+  }
+  .scope-head {
+    display: flex; justify-content: space-between; align-items: center;
+    padding: 10px 14px; border-bottom: 1px solid var(--panel-border);
+    font-family: var(--mono); font-size: 11.5px; color: var(--text-faint);
+  }
+  .scope-head .dots { display: flex; gap: 6px; }
+  .scope-head .dots span { width: 7px; height: 7px; border-radius: 50%; background: var(--panel-border); }
+  canvas#scope { display: block; width: 100%; height: 170px; }
+  .mode-row { display: flex; flex-wrap: wrap; gap: 8px; padding: 12px 14px 14px; border-top: 1px solid var(--panel-border); }
+  .mode-btn {
+    font-family: var(--mono); font-size: 12px; letter-spacing: 0.02em; color: var(--text-muted);
+    background: transparent; border: 1px solid var(--panel-border);
+    clip-path: var(--chamfer-sm);
+    padding: 7px 14px 7px 12px; cursor: pointer; transition: border-color .15s, color .15s, background .15s;
+  }
+  .mode-btn:hover { color: var(--text); border-color: var(--silver-dim); }
+  .mode-btn.active { color: var(--bg); background: var(--teal); border-color: var(--teal); font-weight: 500; box-shadow: 0 0 14px rgba(0,210,190,0.35); }
+  .mode-desc { font-family: var(--mono); font-size: 11.5px; color: var(--text-faint); padding: 0 14px 14px; min-height: 32px; }
+
+  section { padding: 54px 0; position: relative; }
+  section::before {
+    content: '';
+    position: absolute; top: 0; left: 28px; right: 28px; max-width: 804px; margin: 0 auto;
+    height: 1px;
+    background: linear-gradient(90deg, var(--teal) 0, var(--teal) 32px, var(--panel-border) 32px, var(--panel-border) 100%);
+  }
+  .sec-eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--silver); text-transform: uppercase; margin: 20px 0 6px; }
+  .sec-title { font-family: var(--display); font-weight: 600; font-size: clamp(22px, 3.2vw, 27px); margin-bottom: 22px; }
+
+  /* ---------- ABOUT / HUMAN ---------- */
+  .about-grid { display: grid; grid-template-columns: 132px 1fr; gap: 26px; align-items: start; }
+  .photo-frame {
+    width: 132px; height: 132px;
+    clip-path: var(--chamfer);
+    border: 1px solid var(--panel-border);
+    background: var(--panel);
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden; position: relative;
+  }
+  .photo-frame::after {
+    content: ''; position: absolute; bottom: 0; left: 0; right: 0; height: 3px;
+    background: linear-gradient(90deg, var(--teal), var(--silver));
+  }
+  .photo-frame img { width: 100%; height: 100%; object-fit: cover; display: block; filter: grayscale(15%) contrast(1.05); }
+  .photo-placeholder { font-family: var(--mono); font-size: 10px; color: var(--text-faint); text-align: center; padding: 10px; line-height: 1.5; }
+  .about-text p { font-size: 15px; color: var(--text-muted); margin-bottom: 12px; }
+  .about-text p:last-child { margin-bottom: 0; }
+  .about-text strong { color: var(--text); font-weight: 500; }
+
+  .now-playing {
+    margin-top: 22px; background: var(--panel-alt); border: 1px solid var(--panel-border);
+    clip-path: var(--chamfer-sm); padding: 12px 14px;
+    display: flex; align-items: center; gap: 12px;
+  }
+  .now-playing .eq { display: flex; align-items: flex-end; gap: 2px; height: 16px; }
+  .now-playing .eq span { width: 3px; background: var(--teal); border-radius: 1px; animation: eqbar 1s ease-in-out infinite; }
+  .now-playing .eq span:nth-child(1) { height: 40%; animation-delay: 0s; }
+  .now-playing .eq span:nth-child(2) { height: 100%; animation-delay: .15s; }
+  .now-playing .eq span:nth-child(3) { height: 65%; animation-delay: .3s; }
+  .now-playing .eq span:nth-child(4) { height: 85%; animation-delay: .45s; }
+  @keyframes eqbar { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+  .now-playing .np-label { font-family: var(--mono); font-size: 11px; color: var(--text-faint); margin-bottom: 2px; }
+  .now-playing .np-track { font-size: 13.5px; color: var(--text); }
+  .now-playing details { margin-left: auto; }
+  .now-playing summary {
+    font-family: var(--mono); font-size: 11px; color: var(--teal-dim);
+    cursor: pointer; list-style: none; border: 1px solid var(--teal-dim);
+    padding: 5px 10px;
+  }
+  .now-playing summary::-webkit-details-marker { display: none; }
+  .spotify-embed-wrap { margin-top: 12px; overflow: hidden; }
+
+  /* ---------- INTERESTS ---------- */
+  .tag-row { display: flex; flex-wrap: wrap; gap: 10px; }
+  .tag {
+    font-family: var(--mono); font-size: 12.5px; color: var(--text-muted);
+    background: var(--panel); border: 1px solid var(--panel-border);
+    clip-path: var(--chamfer-sm); padding: 8px 16px 8px 14px;
+    transition: border-color .15s, color .15s;
+  }
+  .tag:hover { border-color: var(--silver-dim); color: var(--text); }
+  .tag .dot { color: var(--teal); margin-right: 6px; }
+
+  /* ---------- UNDER CONSTRUCTION ---------- */
+  .uc-panel {
+    background: var(--panel); border: 1px dashed var(--panel-border);
+    clip-path: var(--chamfer); padding: 32px 24px; text-align: center; position: relative;
+  }
+  .uc-panel::before {
+    content: ''; position: absolute; top: 0; left: 0; right: 0; height: 2px;
+    background: repeating-linear-gradient(90deg, var(--silver) 0 10px, transparent 10px 20px);
+    opacity: 0.5;
+  }
+  .uc-icon { font-family: var(--mono); font-size: 11px; color: var(--silver); letter-spacing: 0.15em; text-transform: uppercase; margin-bottom: 10px; }
+  .uc-panel h3 { font-family: var(--display); font-size: 19px; font-weight: 600; margin-bottom: 8px; }
+  .uc-panel p { font-size: 14px; color: var(--text-muted); max-width: 42ch; margin: 0 auto; }
+  .uc-bar { margin: 20px auto 0; width: 220px; height: 6px; background: var(--panel-border); overflow: hidden; }
+  .uc-bar-fill { height: 100%; width: 18%; background: linear-gradient(90deg, var(--teal), var(--silver)); }
+  .uc-link { margin-top: 18px; font-family: var(--mono); font-size: 12px; }
+
+  /* ---------- BACKGROUND ---------- */
+  .bg-item { display: flex; justify-content: space-between; gap: 16px; padding: 12px 14px; border-bottom: 1px solid var(--panel-border); background: var(--panel-alt); }
+  .bg-item:first-child { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
+  .bg-item:last-child { border-bottom: 1px solid var(--panel-border); }
+  .bg-item .what { font-size: 14.5px; color: var(--text); }
+  .bg-item .where { font-size: 13px; color: var(--text-muted); }
+  .bg-item .when { font-family: var(--mono); font-size: 12px; color: var(--text-faint); white-space: nowrap; }
+
+  /* ---------- CONTACT ---------- */
+  .contact-grid { display: flex; flex-wrap: wrap; gap: 10px; }
+  .contact-pin {
+    font-family: var(--mono); font-size: 13px; background: var(--panel);
+    border: 1px solid var(--panel-border); clip-path: var(--chamfer-sm);
+    padding: 10px 16px 10px 14px; color: var(--text);
+    transition: border-color .15s, color .15s;
+  }
+  .contact-pin:hover { border-color: var(--teal-dim); color: var(--teal); text-decoration: none; }
+  .contact-pin .lbl { color: var(--text-faint); margin-right: 8px; }
+
+  footer { padding: 0; }
+  .footer-text { padding: 28px 0; font-family: var(--mono); font-size: 11.5px; color: var(--text-faint); text-align: center; }
+
+  @media (max-width: 640px) {
+    .about-grid { grid-template-columns: 1fr; }
+    .photo-frame { width: 108px; height: 108px; }
+    .now-playing { flex-wrap: wrap; }
+    .now-playing details { margin-left: 0; }
+    .speed-lines { display: none; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .now-playing .eq span { animation: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="livery-stripe"></div>
+
+<nav>
+  <div class="wrap">
+    <div class="nav-left">
+      <div class="nav-badge">SB</div>
+      <div class="nav-mark">signal // sadashiv</div>
+    </div>
+    <div class="nav-links">
+      <a href="#about">about</a>
+      <a href="#projects">projects</a>
+      <a href="#interests">interests</a>
+      <a href="#contact">contact</a>
+    </div>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="speed-lines"></div>
+  <div class="wrap">
+    <div class="eyebrow">Sydney, AU &mdash; live</div>
+    <h1>Chasing <span class="accent">signals</span> &mdash; in circuits, cars, markets, and qubits.</h1>
+    <p class="hero-sub">
+      I'm Sadashiv, a Computer Science (Embedded Systems) undergrad at UNSW Sydney. This is where I'm putting
+      what I build as I learn it &mdash; nothing polished yet, just the actual process.
+    </p>
+
+    <div class="scope-panel">
+      <div class="scope-head">
+        <span>OSCILLOSCOPE // CH1</span>
+        <div class="dots"><span></span><span></span><span></span></div>
+      </div>
+      <canvas id="scope" role="img" aria-label="Animated oscilloscope-style signal visualization"></canvas>
+      <div class="mode-row" role="tablist" aria-label="Signal domain">
+        <button class="mode-btn active" data-mode="embedded" role="tab" aria-selected="true">EMBEDDED</button>
+        <button class="mode-btn" data-mode="motorsport" role="tab" aria-selected="false">MOTORSPORT</button>
+        <button class="mode-btn" data-mode="quant" role="tab" aria-selected="false">QUANT</button>
+        <button class="mode-btn" data-mode="quantum" role="tab" aria-selected="false">QUANTUM</button>
+      </div>
+      <div class="mode-desc" id="mode-desc">A clock signal — the basic heartbeat of every embedded system.</div>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <div class="sec-eyebrow">About</div>
+    <div class="sec-title">Hi, I'm Sadashiv</div>
+    <div class="about-grid">
+      <div class="photo-frame">
+        <img src="photo.jpg" alt="Sadashiv Babbar">
+      </div>
+      <div class="about-text">
+        <p>I moved from Delhi to Sydney for uni, and I'm still getting used to how early everything closes here. <strong>Most days I'm somewhere between a textbook and a half-finished script</strong> — I like the feeling of a thing finally working after it's been broken for a while.</p>
+        <p>Outside of code: I do math for fun on slow afternoons, I'm always down for good food (send recommendations), and I'll take most excuses for an adventure. Currently trying to get better at actually finishing side projects instead of just starting them.</p>
+      </div>
+    </div>
+
+    <div class="now-playing">
+      <div class="eq"><span></span><span></span><span></span><span></span></div>
+      <div>
+        <div class="np-label">on repeat lately</div>
+        <div class="np-track">— add your track title here —</div>
+      </div>
+      <details>
+        <summary>play</summary>
+      </details>
+    </div>
+    <div class="spotify-embed-wrap" style="display:none;" id="spotify-wrap">
+      <iframe id="spotify-frame" src="" width="100%" height="152" frameBorder="0"
+        allowfullscreen="" allow="autoplay; clipboard-write; encrypted-media; fullscreen; picture-in-picture" loading="lazy"></iframe>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <div class="sec-eyebrow">Build log</div>
+    <div class="sec-title">Projects</div>
+
+    <div class="uc-panel">
+      <div class="uc-icon">status: no signal yet</div>
+      <h3>Under construction</h3>
+      <p>First few projects are in progress — nothing worth showing off just yet. Come back soon, or watch it happen in real time on GitHub.</p>
+      <div class="uc-bar"><div class="uc-bar-fill"></div></div>
+      <div class="uc-link"><a href="https://github.com/sadashiv-babbar" target="_blank" rel="noopener">github.com/sadashiv-babbar &rarr;</a></div>
+    </div>
+  </div>
+</section>
+
+<section id="interests">
+  <div class="wrap">
+    <div class="sec-eyebrow">Currently into</div>
+    <div class="sec-title">A few things I'm curious about</div>
+    <div class="tag-row">
+      <span class="tag"><span class="dot">&bull;</span>embedded systems</span>
+      <span class="tag"><span class="dot">&bull;</span>cars &amp; motorsport</span>
+      <span class="tag"><span class="dot">&bull;</span>markets &amp; trading</span>
+      <span class="tag"><span class="dot">&bull;</span>quantum computing</span>
+      <span class="tag"><span class="dot">&bull;</span>math for fun</span>
+      <span class="tag"><span class="dot">&bull;</span>FPGAs</span>
+      <span class="tag"><span class="dot">&bull;</span>good food</span>
+    </div>
+  </div>
+</section>
+
+<section id="background">
+  <div class="wrap">
+    <div class="sec-eyebrow">Record</div>
+    <div class="sec-title">Background</div>
+
+    <div class="bg-item">
+      <div>
+        <div class="what">B.S. Computer Science, Embedded Systems (Finance minor)</div>
+        <div class="where">UNSW Sydney</div>
+      </div>
+      <div class="when">2026&ndash;2028</div>
+    </div>
+    <div class="bg-item">
+      <div>
+        <div class="what">AI &amp; Medical Sciences Summer School</div>
+        <div class="where">University College London</div>
+      </div>
+      <div class="when">2025</div>
+    </div>
+    <div class="bg-item">
+      <div>
+        <div class="what">CS50: Introduction to Computer Science <em>(in progress)</em></div>
+        <div class="where">Harvard (edX)</div>
+      </div>
+      <div class="when">2026</div>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap">
+    <div class="sec-eyebrow">Connect</div>
+    <div class="sec-title">Contact</div>
+    <div class="contact-grid">
+      <a class="contact-pin" href="mailto:s.babbar@student.unsw.edu.au"><span class="lbl">mail</span>s.babbar@student.unsw.edu.au</a>
+      <a class="contact-pin" href="https://github.com/sadashiv-babbar" target="_blank" rel="noopener"><span class="lbl">gh</span>sadashiv-babbar</a>
+      <a class="contact-pin" href="https://linkedin.com/in/sadashiv-babbar" target="_blank" rel="noopener"><span class="lbl">in</span>sadashiv-babbar</a>
+    </div>
+  </div>
+</section>
+
+<div class="livery-stripe"></div>
+<footer><div class="footer-text">built &amp; wired by hand — sadashivbabbar.com</div></footer>
+
+<script>
+(function () {
+  const canvas = document.getElementById('scope');
+  const ctx = canvas.getContext('2d');
+  const descEl = document.getElementById('mode-desc');
+  const buttons = document.querySelectorAll('.mode-btn');
+  const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  const descriptions = {
+    embedded: 'A clock signal — the basic heartbeat of every embedded system.',
+    motorsport: 'A noisy telemetry trace — RPM and speed data off a race car sensor.',
+    quant: 'A price series random walk — the raw material of a backtest.',
+    quantum: 'A probability amplitude with its uncertainty envelope.'
+  };
+
+  let mode = 'embedded';
+  let t = 0;
+  let dpr = Math.min(window.devicePixelRatio || 1, 2);
+
+  function resize() {
+    const rect = canvas.getBoundingClientRect();
+    canvas.width = rect.width * dpr;
+    canvas.height = rect.height * dpr;
+    ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+  }
+  window.addEventListener('resize', resize);
+
+  function seededRandom(seed) {
+    const x = Math.sin(seed * 999.123) * 10000;
+    return x - Math.floor(x);
+  }
+
+  function drawGrid(w, h) {
+    ctx.strokeStyle = 'rgba(255,255,255,0.04)';
+    ctx.lineWidth = 1;
+    for (let x = 0; x < w; x += 24) { ctx.beginPath(); ctx.moveTo(x, 0); ctx.lineTo(x, h); ctx.stroke(); }
+    for (let y = 0; y < h; y += 24) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(w, y); ctx.stroke(); }
+  }
+
+  function waveY(x, w, h, m, time) {
+    const mid = h / 2;
+    const amp = h * 0.32;
+    const px = (x / w) * 8 + time;
+    if (m === 'embedded') return mid - amp * (Math.sin(px * 3) >= 0 ? 1 : -1) * 0.9;
+    if (m === 'motorsport') {
+      const base = Math.sin(px * 1.3) * amp * 0.6 + Math.sin(px * 4.7) * amp * 0.25;
+      const noise = (seededRandom(Math.floor(px * 40) + Math.floor(time * 10)) - 0.5) * amp * 0.3;
+      return mid - base - noise;
+    }
+    if (m === 'quant') {
+      const steps = Math.floor(px * 6);
+      let acc = 0;
+      for (let i = 0; i < steps; i++) acc += (seededRandom(i + Math.floor(time)) - 0.5) * 2;
+      return mid - Math.max(-amp, Math.min(amp, acc * 6));
+    }
+    if (m === 'quantum') return mid - Math.sin(px * 2) * amp * 0.8;
+    return mid;
+  }
+
+  function draw() {
+    const rect = canvas.getBoundingClientRect();
+    const w = rect.width, h = rect.height;
+    ctx.clearRect(0, 0, w, h);
+    drawGrid(w, h);
+
+    if (mode === 'quantum') {
+      ctx.beginPath();
+      ctx.fillStyle = 'rgba(0, 210, 190, 0.12)';
+      const mid = h / 2, amp = h * 0.32;
+      ctx.moveTo(0, mid - amp * 0.95);
+      for (let x = 0; x <= w; x += 4) {
+        const px = (x / w) * 8 + t;
+        ctx.lineTo(x, mid - Math.sin(px * 2) * amp * 0.95 - 6);
+      }
+      for (let x = w; x >= 0; x -= 4) {
+        const px = (x / w) * 8 + t;
+        ctx.lineTo(x, mid - Math.sin(px * 2) * amp * 0.95 + 6);
+      }
+      ctx.closePath();
+      ctx.fill();
+    }
+
+    ctx.beginPath();
+    ctx.strokeStyle = '#00D2BE';
+    ctx.lineWidth = 2;
+    ctx.shadowColor = 'rgba(0, 210, 190, 0.5)';
+    ctx.shadowBlur = 6;
+    for (let x = 0; x <= w; x += 3) {
+      const y = waveY(x, w, h, mode, t);
+      if (x === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+    }
+    ctx.stroke();
+    ctx.shadowBlur = 0;
+  }
+
+  function tick() { t += 0.02; draw(); if (!reduceMotion) requestAnimationFrame(tick); }
+
+  buttons.forEach(btn => {
+    btn.addEventListener('click', () => {
+      buttons.forEach(b => { b.classList.remove('active'); b.setAttribute('aria-selected', 'false'); });
+      btn.classList.add('active');
+      btn.setAttribute('aria-selected', 'true');
+      mode = btn.dataset.mode;
+      descEl.textContent = descriptions[mode];
+      if (reduceMotion) draw();
+    });
+  });
+
+  resize();
+  if (reduceMotion) { draw(); } else { tick(); }
+
+  const details = document.querySelector('.now-playing details');
+  const spotifyWrap = document.getElementById('spotify-wrap');
+  const spotifyFrame = document.getElementById('spotify-frame');
+  const SPOTIFY_TRACK_URL = 'https://open.spotify.com/embed/track/52ojopYMUzeNcudsoz7O9D';
+
+  details.addEventListener('toggle', () => {
+    if (details.open) {
+      spotifyFrame.src = SPOTIFY_TRACK_URL + '?utm_source=generator&autoplay=1';
+      spotifyFrame.height = '352';
+      spotifyWrap.style.display = 'block';
+    } else {
+      spotifyFrame.src = '';
+      spotifyWrap.style.display = 'none';
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
