@@ -171,17 +171,22 @@
     margin-top: 22px; background: var(--panel-alt); border: 1px solid var(--panel-border);
     clip-path: var(--chamfer-sm); padding: 12px 14px;
     display: flex; align-items: center; gap: 12px;
+    max-width: 460px;
   }
-  .now-playing .eq { display: flex; align-items: flex-end; gap: 2px; height: 16px; }
+  .now-playing .eq { flex: 0 0 auto; display: flex; align-items: flex-end; gap: 2px; height: 16px; }
   .now-playing .eq span { width: 3px; background: var(--teal); border-radius: 1px; animation: eqbar 1s ease-in-out infinite; }
   .now-playing .eq span:nth-child(1) { height: 40%; animation-delay: 0s; }
   .now-playing .eq span:nth-child(2) { height: 100%; animation-delay: .15s; }
   .now-playing .eq span:nth-child(3) { height: 65%; animation-delay: .3s; }
   .now-playing .eq span:nth-child(4) { height: 85%; animation-delay: .45s; }
   @keyframes eqbar { 0%, 100% { transform: scaleY(0.4); } 50% { transform: scaleY(1); } }
+  .now-playing .np-info { flex: 1 1 auto; min-width: 0; }
   .now-playing .np-label { font-family: var(--mono); font-size: 11px; color: var(--text-faint); margin-bottom: 2px; }
-  .now-playing .np-track { font-size: 13.5px; color: var(--text); }
-  .now-playing details { margin-left: auto; }
+  .now-playing .np-track {
+    font-size: 13.5px; color: var(--text);
+    white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+  }
+  .now-playing details { flex: 0 0 auto; margin-left: 4px; }
   .now-playing summary {
     font-family: var(--mono); font-size: 11px; color: var(--teal-dim);
     cursor: pointer; list-style: none; border: 1px solid var(--teal-dim);
