@@ -46,7 +46,6 @@
 
   .wrap { max-width: 860px; margin: 0 auto; padding: 0 28px; }
 
-  /* ---------- LIVERY STRIPE ---------- */
   .livery-stripe {
     height: 6px;
     background: repeating-linear-gradient(
@@ -147,7 +146,6 @@
   .sec-eyebrow { font-family: var(--mono); font-size: 12px; letter-spacing: 0.1em; color: var(--silver); text-transform: uppercase; margin: 20px 0 6px; }
   .sec-title { font-family: var(--display); font-weight: 600; font-size: clamp(22px, 3.2vw, 27px); margin-bottom: 22px; }
 
-  /* ---------- ABOUT / HUMAN ---------- */
   .about-grid { display: grid; grid-template-columns: 132px 1fr; gap: 26px; align-items: start; }
   .photo-frame {
     width: 132px; height: 132px;
@@ -195,7 +193,6 @@
   .now-playing summary::-webkit-details-marker { display: none; }
   .spotify-embed-wrap { margin-top: 12px; overflow: hidden; }
 
-  /* ---------- INTERESTS ---------- */
   .tag-row { display: flex; flex-wrap: wrap; gap: 10px; }
   .tag {
     font-family: var(--mono); font-size: 12.5px; color: var(--text-muted);
@@ -206,7 +203,6 @@
   .tag:hover { border-color: var(--silver-dim); color: var(--text); }
   .tag .dot { color: var(--teal); margin-right: 6px; }
 
-  /* ---------- UNDER CONSTRUCTION ---------- */
   .uc-panel {
     background: var(--panel); border: 1px dashed var(--panel-border);
     clip-path: var(--chamfer); padding: 32px 24px; text-align: center; position: relative;
@@ -223,7 +219,6 @@
   .uc-bar-fill { height: 100%; width: 18%; background: linear-gradient(90deg, var(--teal), var(--silver)); }
   .uc-link { margin-top: 18px; font-family: var(--mono); font-size: 12px; }
 
-  /* ---------- BACKGROUND ---------- */
   .bg-item { display: flex; justify-content: space-between; gap: 16px; padding: 12px 14px; border-bottom: 1px solid var(--panel-border); background: var(--panel-alt); }
   .bg-item:first-child { clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%); }
   .bg-item:last-child { border-bottom: 1px solid var(--panel-border); }
@@ -231,7 +226,6 @@
   .bg-item .where { font-size: 13px; color: var(--text-muted); }
   .bg-item .when { font-family: var(--mono); font-size: 12px; color: var(--text-faint); white-space: nowrap; }
 
-  /* ---------- CONTACT ---------- */
   .contact-grid { display: flex; flex-wrap: wrap; gap: 10px; }
   .contact-pin {
     font-family: var(--mono); font-size: 13px; background: var(--panel);
@@ -280,11 +274,11 @@
 <header class="hero">
   <div class="speed-lines"></div>
   <div class="wrap">
-    <div class="eyebrow">Sydney, AU &mdash; live</div>
-    <h1>Chasing <span class="accent">signals</span> &mdash; in circuits, cars, markets, and qubits.</h1>
+    <div class="eyebrow">Sydney, Australia</div>
+    <h1>I like <span class="accent">signals</span>. Circuits, cars, markets, qubits, doesn't matter which.</h1>
     <p class="hero-sub">
-      I'm Sadashiv, a Computer Science (Embedded Systems) undergrad at UNSW Sydney. This is where I'm putting
-      what I build as I learn it &mdash; nothing polished yet, just the actual process.
+      I'm Sadashiv, a Computer Science student at UNSW Sydney studying embedded systems.
+      This is where I put what I'm building as I learn it. Nothing polished yet, just the real process.
     </p>
 
     <div class="scope-panel">
@@ -308,14 +302,15 @@
   <div class="wrap">
     <div class="sec-eyebrow">About</div>
     <div class="sec-title">Hi, I'm Sadashiv</div>
+
     <div class="about-grid">
       <div class="photo-frame">
         <img src="photo.jpg" alt="Sadashiv Babbar">
       </div>
       <div class="about-text">
-        <p>I moved from Delhi to Sydney for uni, and I'm still not used to how early everything closes here. Most days I'm somewhere between a textbook and a half-finished script — there's a specific kind of satisfaction in a thing finally working after being broken for three hours.</p>
-        <p>Outside of that: I do math for fun on slow afternoons, I play a mean-ish game of Texas Hold'em, and I picked up pool this March — still working out why I can make the hard shots and miss the easy ones. Mexican food is basically a personality trait at this point, so send me your best taco recommendations.</p>
-    </div>
+        <p>I moved from Delhi to Sydney for uni, and I'm still not used to how early everything closes here. Most days I'm somewhere between a textbook and a half finished script. There's a specific kind of satisfaction in a thing finally working after being broken for three hours.</p>
+        <p>Outside of that, I do math for fun on slow afternoons, I play a decent game of Texas Hold'em, and I picked up pool this March. Still working out why I can make the hard shots and miss the easy ones. Mexican food is basically a personality trait at this point, so send me your best taco recommendations.</p>
+      </div>
     </div>
 
     <div class="now-playing">
@@ -343,7 +338,7 @@
     <div class="uc-panel">
       <div class="uc-icon">status: no signal yet</div>
       <h3>Under construction</h3>
-      <p>First few projects are in progress — nothing worth showing off just yet. Come back soon, or watch it happen in real time on GitHub.</p>
+      <p>First few projects are in progress. Nothing worth showing off just yet. Come back soon, or watch it happen in real time on GitHub.</p>
       <div class="uc-bar"><div class="uc-bar-fill"></div></div>
       <div class="uc-link"><a href="https://github.com/sadashiv-babbar" target="_blank" rel="noopener">github.com/sadashiv-babbar &rarr;</a></div>
     </div>
@@ -359,9 +354,6 @@
       <span class="tag"><span class="dot">&bull;</span>cars &amp; motorsport</span>
       <span class="tag"><span class="dot">&bull;</span>markets &amp; trading</span>
       <span class="tag"><span class="dot">&bull;</span>quantum computing</span>
-      <span class="tag"><span class="dot">&bull;</span>math for fun</span>
-      <span class="tag"><span class="dot">&bull;</span>FPGAs</span>
-      <span class="tag"><span class="dot">&bull;</span>good food</span>
     </div>
   </div>
 </section>
@@ -373,7 +365,7 @@
 
     <div class="bg-item">
       <div>
-        <div class="what">B.S. Computer Science, Embedded Systems (Finance minor)</div>
+        <div class="what">B.S. Computer Science, Embedded Systems (Mathematics minor)</div>
         <div class="where">UNSW Sydney</div>
       </div>
       <div class="when">2026&ndash;2028</div>
@@ -387,7 +379,7 @@
     </div>
     <div class="bg-item">
       <div>
-        <div class="what">CS50: Introduction to Computer Science <em>(in progress)</em></div>
+        <div class="what">CS50: Introduction to Computer Science </div>
         <div class="where">Harvard (edX)</div>
       </div>
       <div class="when">2026</div>
@@ -408,7 +400,7 @@
 </section>
 
 <div class="livery-stripe"></div>
-<footer><div class="footer-text">built &amp; wired by hand — sadashivbabbar.com</div></footer>
+<footer><div class="footer-text">built by hand, sadashivbabbar.com</div></footer>
 
 <script>
 (function () {
